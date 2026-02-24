@@ -18,7 +18,7 @@ python -m venv env
 source env/bin/activate
 
 
-pip install "torch>=2.10.0"
+pip install "torch==2.4.0"
 module load ffmpeg       
 pip install ffmpeg-python
 pip install --upgrade pip
