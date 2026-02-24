@@ -18,7 +18,7 @@ python -m venv env
 source env/bin/activate
 
 
-pip install "torch>=2.0.0" --index-url https://download.pytorch.org/whl/cu121
+pip install "torch>=2.10.0"
 module load ffmpeg       
 pip install ffmpeg-python
 pip install --upgrade pip
@@ -30,7 +30,7 @@ pip install pillow
 pip install torchvision
 pip install protobuf
 pip install sentencepiece
-pip install torchcodec
+pip install torchcodec --index-url=https://download.pytorch.org/whl/cu126
 pip install decord==0.6.0
 pip install google-genai
 pip install openai

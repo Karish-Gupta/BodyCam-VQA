@@ -82,4 +82,4 @@ qwen_vl_instance = Qwen32bVL()
 def qwen_vl_inference(video, prompt, **kwargs):
     return qwen_vl_instance.infer(video, prompt, **kwargs)
 
-qwen_vl_instance.infer("path/to/video.mp4", "Describe the video in detail, focusing on actions, responses, details about people and the surroundings. Be specific.")
+qwen_vl_instance.infer("copa_videos/Video1.mp4", "Describe the video in detail, focusing on actions, responses, details about people and the surroundings. Be specific.")
