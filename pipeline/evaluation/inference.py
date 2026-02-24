@@ -1,4 +1,5 @@
 import os
+os.environ["QWEN_VL_VIDEO_READER"] = "decord"
 import math
 import hashlib
 import requests
@@ -214,7 +215,10 @@ if __name__ == "__main__":
     video_path = "copa_videos/Video1.mp4"   # or URL
     prompt = "Describe in detail what is happening in this video."
 
-    result = model.inference(video_path, prompt)
+    _, frames, _ = get_video_frames(video_path, num_frames=128)
+    pil_frames = [Image.fromarray(f) for f in frames]
+
+    result = model.inference(pil_frames, prompt, sample_fps=2)
 
     print("\n================ MODEL OUTPUT ================\n")
     print(result)
