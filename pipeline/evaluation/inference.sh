@@ -17,6 +17,10 @@ module load cuda/12.4.0/3mdaov5
 python -m venv env
 source env/bin/activate
 
+
+pip install "torch>=2.0.0" --index-url https://download.pytorch.org/whl/cu121
+module load ffmpeg       
+pip install ffmpeg-python
 pip install --upgrade pip
 pip install --upgrade -q accelerate bitsandbytes
 pip install transformers
