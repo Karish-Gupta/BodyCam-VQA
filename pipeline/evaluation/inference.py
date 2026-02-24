@@ -88,7 +88,7 @@ def create_image_grid(images, num_columns=8):
 
 class Qwen3VLInference:
 
-    def __init__(self, model_name: str = "Qwen/Qwen3-VL-32B-Instruct"):
+    def __init__(self, model_name: str = "Qwen/Qwen3-VL-4B-Instruct"):
 
         print("Loading processor...")
         self.processor = AutoProcessor.from_pretrained(
@@ -205,20 +205,68 @@ class Qwen3VLInference:
 
 
 # ============================================================
-# Example Usage
+# Folder evaluation utility
+# ============================================================
+
+def process_video_folder(
+    model: Qwen3VLInference,
+    video_dir: str,
+    output_dir: str,
+    prompt: str,
+    num_frames: int = 128,
+    sample_fps: int = 2,
+):
+    """Run inference on a directory of videos and produce evaluation-ready files."""
+    os.makedirs(output_dir, exist_ok=True)
+    video_files = sorted(
+        [f for f in os.listdir(video_dir) if f.lower().endswith(('.mp4', '.mov', '.avi', '.mkv'))]
+    )
+
+    for idx, vfile in enumerate(video_files, start=1):
+        path = os.path.join(video_dir, vfile)
+        print(f"Processing {vfile} ({idx}/{len(video_files)})...")
+        _, frames, _ = get_video_frames(path, num_frames=num_frames)
+        pil_frames = [Image.fromarray(f) for f in frames]
+
+        summary = model.inference(pil_frames, prompt, sample_fps=sample_fps)
+        qa_caption = ""
+        nqa_caption = ""
+
+        outname = f"Video{idx}_results.txt"
+        outpath = os.path.join(output_dir, outname)
+        with open(outpath, 'w', encoding='utf-8') as of:
+            of.write(f"VIDEO: {path}\n\n")
+            of.write("=== VLM SUMMARY ===\n")
+            of.write(summary.strip() + "\n\n")
+            of.write("=== QA CAPTION ===\n")
+            of.write(qa_caption + "\n\n")
+            of.write("=== NON-QA CAPTION ===\n")
+            of.write(nqa_caption + "\n\n")
+        print(f"  wrote {outpath}")
+
+
+# ============================================================
+# Example usage
 # ============================================================
 
 if __name__ == "__main__":
-
     model = Qwen3VLInference()
+    prompt = f"""
+        You are given a bodycam video transcript, and the video.
+        Generate a caption that gives visual details about the video. 
+        Include the following in caption: 
 
-    video_path = "copa_videos/Video1.mp4"   # or URL
-    prompt = "Describe in detail what is happening in this video."
+        - Describe the setting (Time of day, vehicles, buildings, etc.)
+        - Objects in the frame (Weapons, items in hand, consumables, etc.)
+        - Describe how items are being used (Is a weapon being fired, radio being held by officer, etc.)
+        - Describe individuals (What are people wearing, color of vehicles, accessory items worn such as hats or glasses, etc.)
+        - Actions each individual made (Officer stating instructions, civilians complying, etc.)
 
-    _, frames, _ = get_video_frames(video_path, num_frames=128)
-    pil_frames = [Image.fromarray(f) for f in frames]
+        Ensure captions are direct and formal.
 
-    result = model.inference(pil_frames, prompt, sample_fps=2)
-
-    print("\n================ MODEL OUTPUT ================\n")
-    print(result)
+        Write in active voice as much as possible.
+        Be direct, concise, and concrete.
+        Use direct quotes only when needed.
+        Use a person's name if it is known.
+    """
+    process_video_folder(model, "copa_videos", "pipeline/output_results_whisper", prompt)
