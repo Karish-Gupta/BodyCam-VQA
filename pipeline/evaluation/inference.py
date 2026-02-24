@@ -1,6 +1,8 @@
 from transformers import AutoProcessor, AutoModelForVision2Seq, AutoModelForCausalLM, BitsAndBytesConfig
 from qwen_vl_utils import process_vision_info
 import torch
+import decord
+decord.bridge.set_bridge("torch")
 
 
 # only the above imports are needed for qwen-32b-vl inference;
@@ -51,9 +53,11 @@ class Qwen32bVL:
         ]
         text = self.processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         image_inputs, video_inputs, video_kwargs = process_vision_info(
-            [messages], return_video_kwargs=True,
+            [messages],
+            return_video_kwargs=True,
             image_patch_size=16,
             return_video_metadata=True,
+            video_reader_backend="decord", 
         )
         if video_inputs is not None:
             video_inputs, video_metadatas = zip(*video_inputs)
