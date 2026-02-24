@@ -19,28 +19,12 @@ source env/bin/activate
 
 module load ffmpeg/6.1.1/cup2q2r
 
-# Export FFmpeg paths for torchcodec
-export LD_LIBRARY_PATH=$FFMPEG_HOME/lib:$LD_LIBRARY_PATH
-export PKG_CONFIG_PATH=$FFMPEG_HOME/lib/pkgconfig:$PKG_CONFIG_PATH
-
 pip install --upgrade pip
-pip install "torch==2.8.0" --index-url https://download.pytorch.org/whl/cu128
-pip install "triton>=3.3.0"
-pip install ffmpeg-python
-pip install --upgrade -q accelerate bitsandbytes
-pip install transformers
-pip install huggingface-hub
-pip install -q av
-pip install pillow
-pip install torchvision==0.23.0
-pip install torchaudio==2.8.0
-pip install protobuf
-pip install sentencepiece
-pip install decord==0.6.0
-pip install google-genai
-pip install openai
-pip install python-dotenv
-pip install qwen-vl-utils
+pip install torch torchvision torchaudio
+pip install transformers accelerate bitsandbytes
+pip install decord
+pip install pillow numpy requests
+pip install huggingface_hub
 
 
 python -m pipeline.evaluation.inference
