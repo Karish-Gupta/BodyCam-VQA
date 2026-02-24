@@ -269,4 +269,4 @@ if __name__ == "__main__":
         Use direct quotes only when needed.
         Use a person's name if it is known.
     """
-    process_video_folder(model, "copa_videos", "pipeline/output_results_whisper", prompt)
+    process_video_folder(model, "pipeline/eval_videos", "pipeline/output_results_whisper", prompt)
