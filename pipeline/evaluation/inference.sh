@@ -17,17 +17,23 @@ module load cuda/12.4.0/3mdaov5
 python -m venv env
 source env/bin/activate
 
+module load ffmpeg/6.1.1/cup2q2r
 
-pip install "torch==2.4.0"
-module load ffmpeg       
-pip install ffmpeg-python
+# Export FFmpeg paths for torchcodec
+export LD_LIBRARY_PATH=$FFMPEG_HOME/lib:$LD_LIBRARY_PATH
+export PKG_CONFIG_PATH=$FFMPEG_HOME/lib/pkgconfig:$PKG_CONFIG_PATH
+
 pip install --upgrade pip
+pip install "torch==2.8.0" --index-url https://download.pytorch.org/whl/cu128
+pip install "triton>=3.3.0"
+pip install ffmpeg-python
 pip install --upgrade -q accelerate bitsandbytes
 pip install transformers
 pip install huggingface-hub
 pip install -q av
 pip install pillow
-pip install torchvision
+pip install torchvision==0.23.0
+pip install torchaudio==2.8.0
 pip install protobuf
 pip install sentencepiece
 pip install decord==0.6.0
