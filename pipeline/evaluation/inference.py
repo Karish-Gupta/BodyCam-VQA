@@ -1,5 +1,7 @@
 from transformers import AutoProcessor, AutoModelForVision2Seq, AutoModelForCausalLM, BitsAndBytesConfig
 from qwen_vl_utils import process_vision_info
+import torch
+
 
 # only the above imports are needed for qwen-32b-vl inference;
 # other utilities were not used and have been removed
