@@ -30,7 +30,6 @@ pip install pillow
 pip install torchvision
 pip install protobuf
 pip install sentencepiece
-pip install torchcodec --index-url=https://download.pytorch.org/whl/cu126
 pip install decord==0.6.0
 pip install google-genai
 pip install openai
