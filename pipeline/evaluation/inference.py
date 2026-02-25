@@ -6,6 +6,7 @@ import requests
 import warnings
 import torch
 import numpy as np
+import re
 
 from PIL import Image
 from decord import VideoReader, cpu
@@ -232,7 +233,10 @@ def process_video_folder(
         qa_caption = ""
         nqa_caption = ""
 
-        outname = f"Video{idx}_results.txt"
+        # extract video number from filename (e.g., video11.mp4 -> 11)
+        digits = re.findall(r"\d+", vfile)
+        video_num = digits[0] if digits else idx
+        outname = f"Video{video_num}_results.txt"
         outpath = os.path.join(output_dir, outname)
         with open(outpath, 'w', encoding='utf-8') as of:
             of.write(f"VIDEO: {path}\n\n")
