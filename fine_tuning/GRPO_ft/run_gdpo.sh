@@ -32,6 +32,7 @@ cd GDPO/trl-GDPO/trl-0.18.0-gdpo
 pip install -e .
 
 pip install numpy
+pip install bitsandbytes
 pip install peft
 pip install torch
 pip install transformers
@@ -40,4 +41,4 @@ pip install tqdm
 pip install scikit-learn
 pip install accelerate
 
-python -m fine_tuning.distillation_ft.run_distillation_ft
+python -m fine_tuning.GRPO_ft.grpo_ft

@@ -19,6 +19,7 @@ source env/bin/activate
 
 pip install --upgrade pip
 pip install --upgrade -q accelerate bitsandbytes
+pip install openai
 pip install transformers
 pip install huggingface-hub
 pip install -q av
@@ -29,4 +30,4 @@ pip install sentencepiece
 pip install torchcodec
 pip install decord==0.6.0
 
-python -m pipeline.distillation_pipeline.copa_video_pipeline_distillation_model
+python -m pipeline.deepseek_pipeline.copa_video_pipeline_deepseek

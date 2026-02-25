@@ -1,5 +1,5 @@
-# Prompt Formatting
-system_prompt = """
+# System prompt for generating questions
+SYSTEM_PROMPT = """
 You are an AI assistant aiding law enforcement analysts reviewing body-worn camera footage.
 
 Your task:
@@ -31,10 +31,11 @@ Example Output:
 </question>   
 """
 
+# Utility to apply prompt template for Qwen model
 def apply_prompt_template(example, tokenizer):
    messages = [
          {
-            "role": "system", "content": system_prompt
+            "role": "system", "content": SYSTEM_PROMPT
          },
          {
             "role": "user", "content": f"Video Description:\n{example['structured_details']}"
@@ -44,3 +45,28 @@ def apply_prompt_template(example, tokenizer):
    return {
       "prompt": tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
    }
+
+# LLM Judge prompt template
+def judge_prompt_template(context, gold_questions, generated_questions):
+   return f"""
+   TASK:
+   You are an AI assistant aiding law enforcement analysts reviewing body-worn camera footage.
+
+   Compare the "Student Generated Questions" against the Context and the "Gold Standard Questions"
+   For each of the 4 student questions, assign a binary score:
+   - 1: The question is high-quality, relevant, and useful for extracting more visual detail about the scene based on the video context.
+   - 0: The question is vague, irrelevant, repetitive, or logically flawed.
+
+   VIDEO CONTEXT: 
+   {context}
+
+   GOLD STANDARD QUESTIONS (High Quality Reference):
+   {gold_questions}
+
+   STUDENT GENERATED QUESTIONS:
+   {generated_questions}
+
+   OUTPUT FORMAT:
+   Return ONLY a sequence of four 0s or 1s separated by spaces. Do not explain.
+   Example: 1 1 0 1
+   """

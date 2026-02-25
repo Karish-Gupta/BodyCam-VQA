@@ -1,30 +1,55 @@
 import os
+from models.gemini_model import GeminiModel
+from models.deepseek_model import DeepSeekModel
 import re
-from models.llm import *
-from models.vlm import *
-from models.gemini_model import *
 
 # CONFIG
 VIDEO_DIR = "data/eval_videos"
 TRANSCRIPT_DIR = "data/eval_transcripts"
-OUTPUT_DIR = "pipeline/gemini_vlm_captions"
-
+OUTPUT_DIR = "pipeline/deepseek_captions"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
-gemini = gemini_model()
 
+# Model Init (done once)
+vlm_model_name = "gemini-2.5-flash"
+gemini = GeminiModel(vlm_model_name)
+deepseek = DeepSeekModel()
 
 def process_pair(video_path, transcript_text, index):
     print(f"\nProcessing Video {index}...")
 
-    non_qa_caption = gemini.generate_vlm_summary(video_path, transcript_text)
+    # Step 1: VLM Summary with Gemini Model
+    print("\n Generating VLM Summary...")
+    vlm_summary = gemini.generate_vlm_summary(video_path, transcript_text)
+
+    # Step 2: LLM Extraction
+    print("\n Extracting structured output...")
+    structured_output = gemini.generate_structured_details(vlm_summary)
+
+    # Step 3: Generate Questions
+    print("\n Generating questions...")
+    generated_qs = deepseek.generate_questions(structured_output)
+
+    # Step 4: Ask VLM to Answer
+    print("\n Getting VLM answers to generated questions...")
+    vlm_answers = gemini.answer_questions(video_path, generated_qs)
+
+    # Generate Captions
+    print("→ Creating QA captions...")
+    qa_caption = gemini.generate_qa_caption(vlm_summary, vlm_answers)
+    
 
     # ---- Save Results ----
     output_file = os.path.join(OUTPUT_DIR, f"Video{index}_results.txt")
     with open(output_file, "w") as f:
         f.write(f"VIDEO: {video_path}\n\n")
-        f.write(f"=== NON-QA CAPTION ===\n{non_qa_caption}\n\n")
+        f.write(f"=== VLM SUMMARY ===\n{vlm_summary}\n\n")
+        f.write(f"=== STRUCTURED OUTPUT ===\n{structured_output}\n\n")
+        f.write(f"=== GENERATED QUESTIONS ===\n{generated_qs}\n\n")
+        f.write(f"=== VLM ANSWERS ===\n{vlm_answers}\n\n")
+        f.write(f"=== QA CAPTION ===\n{qa_caption}\n\n")
 
     print(f"Finished Video {index} saved to {output_file}")
+
 
 
 print("\n--- Indexing Files ---")
