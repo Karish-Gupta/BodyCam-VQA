@@ -27,4 +27,4 @@ pip install pillow numpy requests
 pip install huggingface_hub
 
 
-python -m pipeline.evaluation.inference
+python -m pipeline.qwen3_baseline.qwen3_baseline
