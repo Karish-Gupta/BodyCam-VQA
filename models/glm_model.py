@@ -8,7 +8,7 @@ class GLMModel:
         self,
         model_name: str = "zai-org/GLM-4.6V",
         max_new_tokens: int = 512,
-        num_frames: int = 32,
+        num_frames: int = 128,
     ):
         load_dotenv()
         self.model = model_name
@@ -54,11 +54,6 @@ class GLMModel:
             return ""
         return decoded[0].strip()
 
-    def invoke(self, prompt):
-        return self._generate_from_messages([
-            {"role": "user", "content": [{"type": "text", "text": prompt}]}
-        ])
-
     def _video_message(self, video_path: str, prompt: str):
         if not os.path.exists(video_path):
             raise FileNotFoundError(f"Video file not found: {video_path}")
@@ -95,26 +90,25 @@ class GLMModel:
 
     def generate_vlm_summary(self, video_path, transcript):
         prompt = f"""
-You are given a bodycam video transcript, and the video.
-Generate a caption that gives visual details about the video. 
-Include the following in caption: 
+        You are given a bodycam video transcript, and the video.
+        Generate a caption that gives visual details about the video. 
+        Include the following in caption: 
 
-- Describe the setting (Time of day, vehicles, buildings, etc.)
-- Objects in the frame (Weapons, items in hand, consumables, etc.)
-- Describe how items are being used (Is a weapon being fired, radio being held by officer, etc.)
-- Describe individuals (What are people wearing, color of vehicles, accessory items worn such as hats or glasses, etc.)
-- Actions each individual made (Officer stating instructions, civilians complying, etc.)
+        - Describe the setting (Time of day, vehicles, buildings, etc.)
+        - Objects in the frame (Weapons, items in hand, consumables, etc.)
+        - Describe how items are being used (Is a weapon being fired, radio being held by officer, etc.)
+        - Describe individuals (What are people wearing, color of vehicles, accessory items worn such as hats or glasses, etc.)
+        - Actions each individual made (Officer stating instructions, civilians complying, etc.)
 
-Ensure captions are direct and formal.
+        Ensure captions are direct and formal.
 
-Write in active voice as much as possible.
-Be direct, concise, and concrete.
-Use direct quotes only when needed.
-Use a person's name if it is known.
+        Write in active voice as much as possible.
+        Be direct, concise, and concrete.
+        Use direct quotes only when needed.
+        Use a person's name if it is known.
 
-Transcript:
-{transcript}
-"""
-        # Keep response variable for clarity/debugging
+        Transcript:
+        {transcript}
+        """
         response = self.vlm_invoke(video_path, prompt)
         return response
