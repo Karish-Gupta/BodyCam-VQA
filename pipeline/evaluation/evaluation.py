@@ -5,7 +5,7 @@ import re
 import os
 import argparse
 from typing import Any
-from models.open_ai import *
+from models.glm_model import *
 from pipeline.evaluation.eval_utils.eval_prompt_templates import *
 from pipeline.evaluation.eval_utils.calculate_averages import calculate_averages
 

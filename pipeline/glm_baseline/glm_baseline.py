@@ -1,19 +1,19 @@
 import os
 import re
-from models.open_ai import OpenAIModel
+from models.glm_model import GLMModel
 
 # CONFIG
 VIDEO_DIR = "data/eval_videos"
 TRANSCRIPT_DIR = "data/eval_transcripts"
-OUTPUT_DIR = "pipeline/openai_vlm_captions"
+OUTPUT_DIR = "pipeline/glm_vlm_captions"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
-openai_model = OpenAIModel()
+glm_model = GLMModel()
 
 def process_pair(video_path, transcript_text, index):
     print(f"\nProcessing Video {index}...")
 
-    non_qa_caption = openai_model.generate_vlm_summary(video_path, transcript_text)
+    non_qa_caption = glm_model.generate_vlm_summary(video_path, transcript_text)
 
     # ---- Save Results ----
     output_file = os.path.join(OUTPUT_DIR, f"Video{index}_results.txt")
