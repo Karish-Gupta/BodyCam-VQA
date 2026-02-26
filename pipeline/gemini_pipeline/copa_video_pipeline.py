@@ -5,7 +5,7 @@ import re
 # CONFIG
 VIDEO_DIR = "data/eval_videos"
 TRANSCRIPT_DIR = "data/eval_transcripts"
-OUTPUT_DIR = "pipeline/baseline_captions"
+OUTPUT_DIR = "pipeline/gemini_pipeline_captions"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # Model Init (done once)
