@@ -28,7 +28,6 @@ class GLMModel:
             tokenize=True,
             return_dict=True,
             return_tensors="pt",
-            num_frames=self.num_frames,
         )
 
         if inputs is None:
@@ -59,15 +58,15 @@ class GLMModel:
             raise FileNotFoundError(f"Video file not found: {video_path}")
 
         abs_path = os.path.abspath(video_path)
-        video_obj_tuple = load_video(abs_path)
-
-        if video_obj_tuple is None or video_obj_tuple[0] is None:
+        result = load_video(abs_path, num_frames=self.num_frames) # Ensure num_frames is passed here
+        
+        if result is None or not isinstance(result, (tuple, list)) or result[0] is None:            
             raise RuntimeError(
                 f"Failed to load video: '{video_path}'. "
                 "Check format, codec, or path."
             )
 
-        video_obj, _ = video_obj_tuple
+        video_obj = result[0]
 
         return [
             {
