@@ -5,10 +5,9 @@ This directory contains the transcription workflow for BodyCam videos using Whis
 ## Prerequisites
 
 > [!IMPORTANT]
-> Run all commands from the `video_transcription` directory.
-
-Expected input layout:
-- `data/videos`: input video files (default pattern: `video*.mp4`)
+> Run all commands from the `video_transcription` directory. Ensure your data/ directory is structured as follows:
+>
+> - `data/videos`: input video files (default pattern: `video*.mp4`)
 
 Optional environment variable:
 - `HF_TOKEN`: Hugging Face token used to enable speaker diarization (via `pyannote.audio`). This can be set via command line.
