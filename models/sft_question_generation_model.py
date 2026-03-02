@@ -3,8 +3,6 @@ from peft import PeftModel
 import torch
 import re
 
-
-
 class QuestionGenerationModelSFT:
     def __init__(self, model_name, adapter_dir):
         bnb_config = BitsAndBytesConfig(

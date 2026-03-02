@@ -1,13 +1,12 @@
 from models.gemini_model import GeminiModel
 from models.deepseek_model import DeepSeekModel
-from pipeline.evaluation.eval_utils.ground_truths import copa_video_ground_truths
+from bodycam_vqa_pipeline.evaluation.eval_utils.ground_truths import copa_video_ground_truths
 import json
 import re
 import os
 from typing import Any
-from models.open_ai import *
-from pipeline.evaluation.eval_utils.eval_prompt_templates import *
-from pipeline.evaluation.eval_utils.calculate_averages import calculate_averages
+from bodycam_vqa_pipeline.evaluation.eval_utils.eval_prompt_templates import *
+from bodycam_vqa_pipeline.evaluation.eval_utils.calculate_averages import calculate_averages
 
 # Initialize judges
 gemini = GeminiModel()
