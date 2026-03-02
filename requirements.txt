@@ -12,5 +12,6 @@ protobuf
 sentencepiece
 torchcodec
 decord==0.6.0
+qwen-vl-utils[decord]
 google-genai
 openai

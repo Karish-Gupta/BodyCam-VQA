@@ -23,8 +23,10 @@ pip install --upgrade pip
 pip install torch torchvision torchaudio
 pip install transformers accelerate bitsandbytes
 pip install decord
+pip install "qwen-vl-utils[decord]"
 pip install pillow numpy requests
 pip install huggingface_hub
+pip install transformers
 
 
 python -m bodycam_vqa_pipeline.qwen_vlm_summary_baseline.qwen_baseline

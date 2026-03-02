@@ -34,4 +34,4 @@ pip install google-genai
 pip install torch
 pip install peft
 
-python -m bodycam-vqa-pipeline.sft_pipeline.sft_pipeline
+python -m bodycam_vqa_pipeline.sft_pipeline.sft_pipeline
