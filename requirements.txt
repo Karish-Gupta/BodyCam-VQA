@@ -1,0 +1,16 @@
+unsloth
+accelerate
+bitsandbytes
+transformers
+torch
+torchvision
+peft
+huggingface-hub
+-q av
+pillow
+protobuf
+sentencepiece
+torchcodec
+decord==0.6.0
+google-genai
+openai

@@ -1,19 +1,40 @@
-RUNNING THE PIPELINE:
-    The original pipeline runs through the copa_video_pipeline.py file. Assuming you have everything set up as mentioned in the Needed to Run section, you will be able to run the code through the copa_video_pipeline.sh file (you may have to make modifications to the specifics of the script depending on enviornment)
+# BodyCam-VQA Pipelines
 
-    If you want to follow the flow of execution, check utils/llm and utils/vlm for the functions and prompts being used
+This directory contains the core execution logic for the five experimental pipelines and two baseline models. Each pipeline follows the multi-pass VQA-enhanced architecture but varies by the **Question Generation (QG)** model used.
 
-    The output of this file will be a txt file containing the outputs for each section
+## Prerequisites
 
-    The outputs for each video will be:
-        VISUAL SUMMARY: An initial summary from the VLM
-        STRUCTURED OUTPUT: A structured output containing key details from the transcript and visual summary
-        GENERATED QUESTIONS: Questions generated based on the key details from the structured output
-        QUESTION ANSWERED: The VLM answers to these questions
-        VQA CAPTION: Using all this information, create a video caption
-        NON-VQA CAPTION: Video caption with just the visual summary and transcript
+> [!IMPORTANT]
+> All scripts **must** be executed from the project root directory. Ensure your `data/` directory is structured as follows:
+> - `data/eval_videos`: Path to BWC video files.
+> - `data/eval_transcripts`: Path to corresponding JSON/text transcripts.
 
+---
 
+## QA-Enhanced Pipelines
+These pipelines utilize the full four-stage process (Summary → QG → VQA → Synthesis).
 
-    For help with evaluation, please check the readme in evaluation
-    
+| Pipeline | Question Generation Model | Execution Command |
+| :--- | :--- | :--- |
+| **Deepseek** | Deepseek V3.2 (Reasoning) | `python -m bodycam_vqa_pipeline.deepseek_pipeline.copa_video_pipeline_deepseek` |
+| **Gemini** | Gemini 2.5 Flash | `python -m bodycam_vqa_pipeline.gemini_pipeline.copa_video_pipeline_gemini` |
+| **Qwen** | Qwen3-4B-Thinking-2507 | `python -m bodycam_vqa_pipeline.qwen_pipeline.copa_video_pipeline_qwen` |
+| **GRPO FT** | **Fine-tuned** Qwen3-4B (GRPO) | `python -m bodycam_vqa_pipeline.grpo_ft_pipeline.copa_video_pipeline_grpo` |
+| **SFT FT** | **Fine-tuned** Qwen3-4B/30B (SFT) | `python -m bodycam_vqa_pipeline.sft_pipeline.sft_pipeline` |
+
+*Note: For the SFT pipeline, you can toggle between the 4B and 30B variants by editing the `sft_question_generation_model` class.*
+
+---
+
+## Baseline (VLM Summary) Pipelines
+These pipelines represent a single-pass VLM generation used as a control group for benchmarking.
+
+| Baseline | VLM Engine | Execution Command |
+| :--- | :--- | :--- |
+| **Gemini Baseline** | Gemini 2.5 Flash | `python -m bodycam_vqa_pipeline.gemini_vlm_summary_baseline.gemini_baseline` |
+| **Qwen Baseline** | Qwen3-VL-4B-Instruct | `python -m bodycam_vqa_pipeline.qwen_vlm_summary_baseline.qwen_baseline` |
+
+---
+
+## Configuration Tip
+If you are running these pipelines in a headless environment (like a remote GPU server), ensure your directory is set to the project root.
