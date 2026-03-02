@@ -1,3 +1,4 @@
+from models.prompts import generate_questions_qwen_sft_prompt
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig, StoppingCriteria, StoppingCriteriaList
 from peft import PeftModel
 import torch
@@ -32,25 +33,10 @@ class QuestionGenerationModelSFT:
 
     def generate_questions(self, structured_details: str) -> str:
         """Generate exactly four numbered investigative questions from structured details."""
+        
         stop_marker = "<END_OF_QUESTIONS>"
+        prompt = generate_questions_qwen_sft_prompt(structured_details, stop_marker)
 
-        prompt = f"""You are an AI assistant aiding law enforcement analysts reviewing body-worn camera footage.
-
-        Your task: Based on the provided structured details, generate exactly 4 investigative questions.
-
-        Rules for your output:
-        - Write exactly 4 numbered questions (1. - 4.) formatted as a numbered list.
-        - Do NOT repeat facts already stated.
-        - Use clear, concise, professional language.
-
-        Structured information provided:
-        {structured_details}
-
-        End the output by placing the following stop marker on its own line after question 4:
-        {stop_marker}
-
-        Generated questions:
-        """
         inputs = self.tokenizer(prompt, return_tensors="pt", truncation=True, max_length=2048).to(self.model.device)
         num_input_tokens = inputs["input_ids"].shape[1]
 

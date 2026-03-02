@@ -127,6 +127,7 @@ def generate_questions_prompt(structured_details):
     {structured_details}
     """
 
+
 # User prompt contains the structured details
 def generate_questions_qwen_system_prompt():
     return """
@@ -148,6 +149,30 @@ def generate_questions_qwen_system_prompt():
         2. Inside the <think> block, analyze the scene, entity, and actions.
         3. After reasoning, provide the final output inside <question>...</question> tags.
         4. The content inside <question> tags must be a numbered list of 4 questions. 
+        """
+
+
+def generate_questions_qwen_sft_prompt(structured_details, stop_marker):
+    return f"""You are an AI assistant aiding law enforcement analysts reviewing body-worn camera footage.
+
+        Your task:
+        - Based on the provided structured details, generate a list of investigative questions.
+        - Every question must be something a human could answer by watching the video.
+        - The goal is to guide analysts toward visual clues, context, behavior, or environment details that may matter.
+
+        Rules for your output:
+        - Write a total of 4 meaningful questions that can extract the most visual information.
+        - Do NOT repeat facts already stated.
+        - Focus areas include: body language, environment, timeline, objects, threat indicators, interaction dynamics, or visual anomalies.
+        - Use clear, concise, professional language.
+
+        Structured information provided:
+        {structured_details}
+
+        End the output by placing the following stop marker on its own line after question 4:
+        {stop_marker}
+        
+        Generated questions:
         """
 
 
