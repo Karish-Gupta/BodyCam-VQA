@@ -2,11 +2,11 @@
 #SBATCH -N 1                          # allocate 1 compute node
 #SBATCH -n 1                          # total number of tasks
 #SBATCH --mem=128g                     # allocate 128 GB of memory
-#SBATCH -J "gemini_non_vqa_pipeline"              # name of the job
-#SBATCH -o gemini_non_vqa_pipeline%j.out         # name of the output file
-#SBATCH -e gemini_non_vqa_pipeline%j.err         # name of the error file
+#SBATCH -J "vqaEVAL_deepseek"              # name of the job
+#SBATCH -o vqaEVAL_deepseek%j.out         # name of the output file
+#SBATCH -e vqaEVAL_deepseek%j.err         # name of the error file
 #SBATCH -p short                      # partition to submit to
-#SBATCH -t 1:00:00                   # time limit of 1 hour
+#SBATCH -t 10:00:00                   # time limit of 12 hours
 
 cd $SLURM_SUBMIT_DIR/../..
 
@@ -27,7 +27,8 @@ pip install protobuf
 pip install sentencepiece
 pip install torchcodec
 pip install decord==0.6.0
-pip install decord==0.6.0
 pip install google-genai
+pip install openai
+pip install python-dotenv
 
-python -m bodycam-vqa-pipeline.gemini_vlm_summary_baseline.gemini_baseline
+python -m bodycam_vqa_pipeline.evaluation.evaluation

@@ -31,4 +31,4 @@ pip install torchcodec
 pip install decord==0.6.0
 
 
-python -m bodycam-vqa-pipeline.qwen_pipeline.copa_video_pipeline_qwen
+python -m bodycam_vqa_pipeline.grpo_ft_pipeline.copa_video_pipeline_grpo

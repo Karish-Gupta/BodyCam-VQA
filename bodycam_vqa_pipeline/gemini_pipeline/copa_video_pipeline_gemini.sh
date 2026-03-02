@@ -29,4 +29,4 @@ pip install sentencepiece
 pip install torchcodec
 pip install decord==0.6.0
 
-python -m bodycam-vqa-pipeline.gemini_pipeline.copa_video_pipeline
+python -m bodycam_vqa_pipeline.gemini_pipeline.copa_video_pipeline_gemini
