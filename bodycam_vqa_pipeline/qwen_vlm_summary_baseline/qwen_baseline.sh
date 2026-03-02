@@ -27,4 +27,4 @@ pip install pillow numpy requests
 pip install huggingface_hub
 
 
-python -m bodycam-vqa-pipeline.qwen_vlm_summary_baseline.qwen_baseline
+python -m bodycam_vqa_pipeline.qwen_vlm_summary_baseline.qwen_baseline

@@ -31,4 +31,4 @@ pip install google-genai
 pip install openai
 pip install python-dotenv
 
-python -m bodycam-vqa-pipeline.evaluation.evaluation
+python -m bodycam_vqa_pipeline.evaluation.evaluation

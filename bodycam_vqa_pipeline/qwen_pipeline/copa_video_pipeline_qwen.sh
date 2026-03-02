@@ -18,6 +18,7 @@ python -m venv env
 source env/bin/activate
 
 pip install --upgrade pip
+pip install unsloth
 pip install --upgrade -q accelerate bitsandbytes
 pip install transformers
 pip install huggingface-hub
@@ -29,4 +30,5 @@ pip install sentencepiece
 pip install torchcodec
 pip install decord==0.6.0
 
-python -m bodycam-vqa-pipeline.gemini_pipeline.copa_video_pipeline
+
+python -m bodycam_vqa_pipeline.qwen_pipeline.copa_video_pipeline_qwen

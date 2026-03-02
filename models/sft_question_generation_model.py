@@ -1,7 +1,8 @@
-import torch
-import re
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig, StoppingCriteria, StoppingCriteriaList
 from peft import PeftModel
+import torch
+import re
+
 
 
 class QuestionGenerationModelSFT:
@@ -31,7 +32,7 @@ class QuestionGenerationModelSFT:
 
         self.tokenizer = tokenizer
 
-    def generate_questions(self, vlm_summary: str, structured_details: str) -> str:
+    def generate_questions(self, structured_details: str) -> str:
         """Generate exactly four numbered investigative questions from structured details."""
         stop_marker = "<END_OF_QUESTIONS>"
 

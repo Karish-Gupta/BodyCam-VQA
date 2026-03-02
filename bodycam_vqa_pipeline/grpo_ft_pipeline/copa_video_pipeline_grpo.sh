@@ -18,8 +18,8 @@ python -m venv env
 source env/bin/activate
 
 pip install --upgrade pip
+pip install unsloth
 pip install --upgrade -q accelerate bitsandbytes
-pip install openai
 pip install transformers
 pip install huggingface-hub
 pip install -q av
@@ -30,4 +30,5 @@ pip install sentencepiece
 pip install torchcodec
 pip install decord==0.6.0
 
-python -m bodycam-vqa-pipeline.deepseek_pipeline.copa_video_pipeline_deepseek
+
+python -m bodycam_vqa_pipeline.grpo_ft_pipeline.copa_video_pipeline_grpo
