@@ -1,2 +1,27 @@
 
 ##Data Generation Scripts
+This folder contains scripts for generating both the visual summaries and groundtruths.
+
+##Visual Summaries
+Visual summaries are generated with video/transcript pairs. The file generate_distillation_training_data contains the following variables for outlining where the videos and transcripts should be located:
+
+```python
+VIDEO_DIR = "data_generation/training_videos" #Directory for video files 
+TRANSCRIPT_DIR = "data_generation/training_transcripts" #Directory for transcript files
+OUTPUT_DIR = "data_generation/distillation_training_data" #Output directory for visual summaries
+```
+Visual Summaries can be generated with the following command:
+```bash
+python -m data_generation.generate_distillation_training_data
+```
+
+##Ground Truths
+The ground_truth_generation folder contains the code for generating ground truths. It utilizes the same video and transcript directory, but outputs to a python file:
+```python
+OUTPUT_FILE = "data_generation/ground_truth_generation/generated_gts.json"
+```
+Ground Truths can be generated with the following command:
+```bash
+python -m data_generation.ground_truth_generation.generate_gts
+```
+No global variables are required to be updated for the pipeline to work unless you are adapting this framework for another method.
