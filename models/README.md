@@ -1,4 +1,4 @@
-#MODELS
+# MODELS
 
 This repository uses multiple models 
 
@@ -11,7 +11,7 @@ model = Model() #Uses the model
 model = Model(model_name = "model-name")
 ```
 
-##DEEPSEEK
+## DEEPSEEK
 NOTE: Requires Deepseek API Token (paid)
 The Deepseek model can be initialized via:
 ```python
@@ -29,7 +29,7 @@ This model contains 2 functions:
 eval(): Generic command for running evaluation
 generate_questions(): Generates questions based on structured_output passed into it
 
-##GEMINI
+## GEMINI
 NOTE: Requires Gemini API Token (paid)
 The Gemini model can be initialized via:
 ```python
@@ -50,7 +50,7 @@ This functions this model has are:
 ```
 All the generate functions will generate the corresponding output (see the gemini_model file for the specific prompts)
 
-##GRPO_QUESTION_GENERATOR/QUESTION_GENERATION_MODEL
+## GRPO_QUESTION_GENERATOR/QUESTION_GENERATION_MODEL
 These two models are functionally the same, but are seperated for ease of use due to slight parameter changes with each. 
 
 Initializing:
@@ -66,7 +66,7 @@ Both models contain a single function:
     def generate_questions(self, structured_output):
 ```
 
-##QWEN3_VL
+## QWEN3_VL
 The Qwen3_VL Model can be initialized via:
 ```python
 qwenVideo = Qwen3VL()
