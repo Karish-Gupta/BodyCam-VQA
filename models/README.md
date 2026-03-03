@@ -66,7 +66,7 @@ Both models contain a single function:
 def generate_questions(self, structured_output):
 ```
 
-For GRPO and SFT model user our pre-trained adapters on Hugging Face:
+For GRPO and SFT model use our pre-trained adapters on Hugging Face:
 | Model Variant | Parameters | Repository URL                                     |
 |---------------|------------|----------------------------------------------------|
 | SFT           | 4B         | https://huggingface.co/BodyCam-VQA/qwen3-4b-sft-qa |
