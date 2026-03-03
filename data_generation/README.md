@@ -1,6 +1,9 @@
 # Data Generation Pipeline
 
 This directory contains the scripts required for generating **Visual Summaries** and **Ground Truths** from video/transcript pairs.
+- Distillation training data was used to generate training data for training out fine-tuned models
+- Ground truth generation was used to generate boilerplate ground truths for our videos
+  - This generated data was then fully human-evaluated before used for evaluation
 
 ---
 

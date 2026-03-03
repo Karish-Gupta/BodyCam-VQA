@@ -2,7 +2,7 @@
 
 This repository uses multiple models 
 
-All models are structured as classes with an _init_ function that takes in a valid model name. The allowed models will be detailed in each section.
+All models are structured as classes with an _init_ function that takes in a valid model name or adpater path. The allowed models will be detailed in each section.
 
 Example generic model initialization:
 ```python
@@ -26,14 +26,13 @@ This model contains 2 functions:
 def eval(self, prompt: str, system_message: Optional[str] = None, temperature: float = 0.1, json_mode: bool = False) 
 def generate_questions(self, structured_output: Dict[str, Any]):
 ```
-eval(): Generic command for running evaluation
 generate_questions(): Generates questions based on structured_output passed into it
 
 ## Gemini
 NOTE: Requires Gemini API Token (paid)
 The Gemini model can be initialized via:
 ```python
-gemini = GeminiModel() #Uses the model 
+gemini = GeminiModel() #Uses the "gemini-2.5-flash" model 
 #OR
 gemini = GeminiModel(model_name = "gemini-2.5-flash")
 ```
@@ -50,13 +49,14 @@ def generate_qa_caption(self, vlm_summary, vlm_answers):
 ```
 All the generate functions will generate the corresponding output (see the gemini_model file for the specific prompts)
 
-## GRPO_Question_Generator/Question_Generator_Model
-These two models are functionally the same, but are seperated for ease of use due to slight parameter changes with each. 
+## GRPO_Question_Generation_Model/SFT_Question_Generation_Model/Question_Generation_Model
+These models are functionally the same, but are seperated for ease of use due to slight parameter changes with each. 
 
 Initializing:
 ```python
-questiongenerationmodel = QuestionGenerationModel() 
-questiongenerationmodelgrpo = QuestionGenerationModelGRPO()
+question_generation_model = QuestionGenerationModel() 
+question_generation_model_grpo = QuestionGenerationModelGRPO(ADAPTER_PATH)
+question_generation_model_sft = QuestionGenerationModelSFT(BASE_MODEL, ADAPTER_DIR)
 ```
 
 Any Qwen3 Model can be used here as inputs, however only Qwen3-4B-Thinking-2507 and Qwen3-30B-A3B-Instruct have been tested
@@ -65,6 +65,16 @@ Both models contain a single function:
 ```python
 def generate_questions(self, structured_output):
 ```
+
+For GRPO and SFT model user our pre-trained adapters on Hugging Face:
+| Model Variant | Parameters | Repository URL                                     |
+|---------------|------------|----------------------------------------------------|
+| SFT           | 4B         | https://huggingface.co/BodyCam-VQA/qwen3-4b-sft-qa |
+| SFT           | 30B        | https://huggingface.co/BodyCam-VQA/qwen3-30b-sft-qa|
+| GRPO          | 4B         | https://huggingface.co/BodyCam-VQA/qwen3-grpo-qa   |
+
+
+Make sure adapter paths are properly set in the pipeline file you run.
 
 ## Qwen3_VL
 The Qwen3_VL Model can be initialized via:
