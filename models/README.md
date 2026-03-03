@@ -11,7 +11,7 @@ model = Model() #Uses the model
 model = Model(model_name = "model-name")
 ```
 
-## DEEPSEEK
+## Deepseek
 NOTE: Requires Deepseek API Token (paid)
 The Deepseek model can be initialized via:
 ```python
@@ -23,13 +23,13 @@ Any deepseek model can be used here, however most users will use either deepseek
 
 This model contains 2 functions:
 ```python
-    def eval(self, prompt: str, system_message: Optional[str] = None, temperature: float = 0.1, json_mode: bool = False) 
-    def generate_questions(self, structured_output: Dict[str, Any]):
+def eval(self, prompt: str, system_message: Optional[str] = None, temperature: float = 0.1, json_mode: bool = False) 
+def generate_questions(self, structured_output: Dict[str, Any]):
 ```
 eval(): Generic command for running evaluation
 generate_questions(): Generates questions based on structured_output passed into it
 
-## GEMINI
+## Gemini
 NOTE: Requires Gemini API Token (paid)
 The Gemini model can be initialized via:
 ```python
@@ -41,16 +41,16 @@ Any gemini model that supports video input works here.
 
 This functions this model has are:
 ```python
-    def generate_ground_truths(self, transcript, video_path):
-    def generate_vlm_summary(self, video_path, transcript):
-    def generate_structured_details(self, vlm_summary):
-    def generate_questions(self, structured_output):
-    def answer_questions(self, video_path, generated_qs):
-    def generate_qa_caption(self, vlm_summary, vlm_answers):
+def generate_ground_truths(self, transcript, video_path):
+def generate_vlm_summary(self, video_path, transcript):
+def generate_structured_details(self, vlm_summary):
+def generate_questions(self, structured_output):
+def answer_questions(self, video_path, generated_qs):
+def generate_qa_caption(self, vlm_summary, vlm_answers):
 ```
 All the generate functions will generate the corresponding output (see the gemini_model file for the specific prompts)
 
-## GRPO_QUESTION_GENERATOR/QUESTION_GENERATION_MODEL
+## GRPO_Question_Generator/Question_Generator_Model
 These two models are functionally the same, but are seperated for ease of use due to slight parameter changes with each. 
 
 Initializing:
@@ -63,10 +63,10 @@ Any Qwen3 Model can be used here as inputs, however only Qwen3-4B-Thinking-2507 
 
 Both models contain a single function:
 ```python
-    def generate_questions(self, structured_output):
+def generate_questions(self, structured_output):
 ```
 
-## QWEN3_VL
+## Qwen3_VL
 The Qwen3_VL Model can be initialized via:
 ```python
 qwenVideo = Qwen3VL()
@@ -76,5 +76,15 @@ Any Qwen3 model that supports multimodal input can be used here.
 
 The Qwen3 model contains a single function:
 ```python
-    def generate_vlm_summary(self, video, transcript):
+def generate_vlm_summary(self, video, transcript):
 ```
+
+
+### Enviornmnet Variables
+The .env file located in this folder is where API Keys should be stored:
+```bash
+GEMINI_API_KEY="key"
+DEEPSEEK_API_KEY="key"
+```
+
+If you are using either of these APIs paste your token here.
