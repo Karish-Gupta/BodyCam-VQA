@@ -10,9 +10,9 @@ if "HF_TOKEN" in os.environ:
    login(token=os.environ["HF_TOKEN"])
    
 class QuestionGenerationModelGRPO:
-    def __init__(self, model_path="grpo_saved_model"):
+    def __init__(self, adapter_path: str):
         self.model, self.tokenizer = FastLanguageModel.from_pretrained(
-            model_name = model_path,
+            model_name = adapter_path,
             max_seq_length = 4096,
             dtype = None,
             load_in_4bit = True,
