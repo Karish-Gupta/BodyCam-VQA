@@ -24,6 +24,18 @@ These pipelines utilize the full four-stage process (Summary → QG → VQA → 
 
 *Note: For the SFT pipeline, you can toggle between the 4B and 30B variants by editing the `sft_question_generation_model` class.*
 
+> [!IMPORTANT]
+> In order to run our fine-tuned models, first download the adpaters from Hugging Face:
+> | Model Variant | Parameters | Repository URL                                   |
+> |---------------|------------|----------------------------------------------------|
+> | SFT           | 4B         | https://huggingface.co/BodyCam-VQA/qwen3-4b-sft-qa |
+> | SFT           | 30B        | https://huggingface.co/BodyCam-VQA/qwen3-30b-sft-qa|
+> | GRPO          | 4B         | https://huggingface.co/BodyCam-VQA/qwen3-grpo-qa   |
+> 
+> Update the adapter paths to the folder location:
+> - In copa_video_pipeline_grpo update ```ADAPTER_DIR = "grpo_saved_model"``` 
+> - In copa_video_pipeline_sft update ```ADAPTER_DIR = "./qwen3-30b-instruct-police-questions-lora-gemini-vlm"```
+
 ---
 
 ## Baseline (VLM Summary) Pipelines
