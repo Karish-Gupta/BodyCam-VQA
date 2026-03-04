@@ -1,6 +1,7 @@
+from unsloth import FastLanguageModel
+from models.prompts import generate_questions_qwen_system_prompt
 import torch
 from huggingface_hub import login
-from unsloth import FastLanguageModel
 import os
 import re
 
@@ -42,26 +43,7 @@ class QuestionGenerationModel:
         return generated_response
         
     def generate_questions(self, structured_output):
-        system_prompt = """
-        You are an AI assistant aiding law enforcement analysts reviewing body-worn camera footage.
-
-        Your task:
-        - Based on the provided structured details, generate a list of investigative questions.
-        - Every question must be something a human could answer by watching the video.
-        - The goal is to guide analysts toward visual clues, context, behavior, or environment details that may matter.
-
-        Rules for your output:
-        - Write a total of 4 meaningful questions that can extract the most visual information.
-        - Do NOT repeat facts already stated.
-        - Focus areas include: body language, environment, timeline, objects, threat indicators, interaction dynamics, or visual anomalies.
-        - Use clear, concise, professional language.
-
-        FORMATTING RULES:
-        1. You must start with a hidden reasoning block using <think>...</think> tags.
-        2. Inside the <think> block, analyze the scene, entity, and actions.
-        3. After reasoning, provide the final output inside <question>...</question> tags.
-        4. The content inside <question> tags must be a numbered list of 4 questions. 
-        """
+        system_prompt = generate_questions_qwen_system_prompt()
         
         user_prompt = f"Structured information provided:\n {structured_output}"
 

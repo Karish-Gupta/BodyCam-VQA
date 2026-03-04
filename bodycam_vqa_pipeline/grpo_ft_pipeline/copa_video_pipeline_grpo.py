@@ -9,10 +9,12 @@ TRANSCRIPT_DIR = "data/eval_transcripts"
 OUTPUT_DIR = "bodycam_vqa_pipeline/grpo_captions"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
+ADAPTER_DIR = "grpo_saved_model"
+
 # Model Init
 vlm_model_name = "gemini-2.5-flash"
 gemini = GeminiModel(vlm_model_name)
-question_generation_model = QuestionGenerationModelGRPO()
+question_generation_model = QuestionGenerationModelGRPO(ADAPTER_DIR)
 
 
 def process_pair(video_path, transcript_text, index):

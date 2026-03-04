@@ -3,7 +3,7 @@ os.environ["QWEN_VL_VIDEO_READER"] = "decord"
 import torch
 from transformers import AutoProcessor, AutoModelForVision2Seq, BitsAndBytesConfig
 from qwen_vl_utils import process_vision_info
-
+from models.prompts import generate_vlm_summary_prompt
 
 class Qwen3VL:
 
@@ -47,27 +47,7 @@ class Qwen3VL:
         sample_fps=2
         
         # Prepare prompt with transcript
-        prompt = f"""
-            You are given a bodycam video transcript, and the video.
-            Generate a caption that gives visual details about the video. 
-            Include the following in caption: 
-
-            - Describe the setting (Time of day, vehicles, buildings, etc.)
-            - Objects in the frame (Weapons, items in hand, consumables, etc.)
-            - Describe how items are being used (Is a weapon being fired, radio being held by officer, etc.)
-            - Describe individuals (What are people wearing, color of vehicles, accessory items worn such as hats or glasses, etc.)
-            - Actions each individual made (Officer stating instructions, civilians complying, etc.)
-
-            Ensure captions are direct and formal.
-
-            Write in active voice as much as possible.
-            Be direct, concise, and concrete.
-            Use direct quotes only when needed.
-            Use a person's name if it is known.
-
-            Transcipt:
-            {transcript}
-        """
+        prompt = generate_vlm_summary_prompt(transcript)
 
         messages = [
             {
