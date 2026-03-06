@@ -76,3 +76,6 @@ cd BodyCam-VQA
 
 # Install dependencies
 pip install -r requirements.txt
+
+```
+[Go to bodycam_vqa_pipeline README to see how to run each framework](./bodycam_vqa_pipeline/README.md)
